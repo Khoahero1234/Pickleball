@@ -1,0 +1,10 @@
+{
+  "name": "pickleball-project",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "engines": { "node": "24.x", "npm": "11.x" },
+  "scripts": {
+    "db:setup": "npm run db:setup -w server",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

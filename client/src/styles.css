@@ -1,0 +1,47 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172b26;
+  background: #f2f6f3;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 65rem; margin: 0 auto; padding: 2.5rem 1rem; }
+h1, h2 { line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.4rem); }
+h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+p { margin: 0 0 1rem; }
+button, input { font: inherit; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+.panel { background: white; border: 1px solid #d7e2db; border-radius: 0.75rem; padding: 1.25rem; overflow-wrap: anywhere; }
+.session-list { list-style: none; padding: 0; margin: 0; }
+.session-list li + li { margin-top: 0.5rem; }
+.session-list a { display: grid; gap: 0.2rem; color: inherit; padding: 0.65rem 0.75rem; border: 1px solid #d7e2db; border-radius: 0.5rem; text-decoration: none; }
+.session-list a:hover, .session-list a[aria-current] { background: #e8f4ec; border-color: #5e8a70; }
+.session-list span { font-size: 0.9rem; color: #455a50; }
+
+dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1rem; margin: 0 0 1.25rem; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+fieldset { display: grid; gap: 0.85rem; padding: 0; margin: 0; border: 0; min-width: 0; }
+label { display: grid; gap: 0.25rem; font-weight: 600; min-width: 0; }
+input { width: 100%; min-width: 0; color: inherit; background: white; border: 1px solid #8c9e94; border-radius: 0.35rem; padding: 0.5rem; }
+.form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.error { color: #972b24; }
+
+button { cursor: pointer; border: 1px solid transparent; border-radius: 0.4rem; padding: 0.45rem 0.8rem; color: white; background: #166044; }
+button:hover { background: #114b35; }
+button:disabled { opacity: 0.6; cursor: default; }
+button.secondary { color: #172b26; background: #eef3f0; border-color: #a4b5ab; }
+button.danger { color: #972b24; background: white; border-color: #c7857e; }
+button.secondary:hover, button.danger:hover { background: #f2f6f3; }
+:focus-visible { outline: 2px solid #176246; outline-offset: 2px; }
+
+@media (max-width: 42rem) {
+  main { padding-top: 1.25rem; }
+  .layout { grid-template-columns: 1fr; }
+}

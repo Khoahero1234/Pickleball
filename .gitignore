@@ -1,0 +1,6 @@
+node_modules/
+.env
+dist/
+/server/src/generated/
+/server/prisma/*.db
+/server/prisma/*.db-*
