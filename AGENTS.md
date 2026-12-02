@@ -18,13 +18,13 @@ M1 implements US-01 only. Organizers can create, list, view, edit, and delete `P
 
 | Task | Command |
 | --- | --- |
-| Installation | Not set up yet |
-| Development | Not set up yet |
-| Database setup | Not set up yet |
+| Installation | `npm ci` |
+| Development | `npm run dev -w server` and `npm run dev -w client` in separate terminals |
+| Database setup | `npm run db:setup` after setting `DATABASE_URL` as described in [README.md](README.md) |
+| Type checking | `npm run typecheck` |
+| Client build | `npm run build -w client` |
 | Linting | Not set up yet |
 | Tests | Not set up yet |
-
-After scaffolding in Part C, verify the configured commands and update this section with the exact commands that work. Keep the placeholder for anything still unconfigured.
 
 ## 4. Folder structure
 
