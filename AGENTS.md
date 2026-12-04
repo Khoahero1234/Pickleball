@@ -23,8 +23,12 @@ M1 implements US-01 only. Organizers can create, list, view, edit, and delete `P
 | Database setup | `npm run db:setup` after setting `DATABASE_URL` as described in [README.md](README.md) |
 | Type checking | `npm run typecheck` |
 | Client build | `npm run build -w client` |
+| Client unit and server API tests | `npm test` |
+| Browser setup | `npx playwright install chromium` on Windows or `npx playwright install --with-deps chromium` on Linux CI |
+| Browser E2E tests | `npm run test:e2e` |
 | Linting | Not set up yet |
-| Tests | Not set up yet |
+
+After `npm ci`, use the test scripts to generate Prisma Client, apply migrations, and run against disposable SQLite databases. Playwright starts the E2E API on port 3100 and Vite on port 5174. See [README.md](README.md#automated-tests) for fresh-clone and CI commands.
 
 ## 4. Folder structure
 
@@ -34,6 +38,7 @@ M1 implements US-01 only. Organizers can create, list, view, edit, and delete `P
 | Existing | `docs/` | PRD, problem statement, and project documentation. |
 | Planned | `client/` | React workspace. Keep pages under `client/src/pages/` and API calls under `client/src/api/`. |
 | Planned | `server/` | Express workspace. Keep routes under `server/src/routes/` and Zod validation schemas under `server/src/schemas/`. Keep Prisma schema and migration files in the location configured during scaffolding. |
+| Existing | `e2e/` | Playwright browser tests. |
 
 ## 5. Coding conventions
 

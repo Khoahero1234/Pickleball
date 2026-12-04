@@ -4,3 +4,5 @@ dist/
 /server/src/generated/
 /server/prisma/*.db
 /server/prisma/*.db-*
+/playwright-report/
+/test-results/
