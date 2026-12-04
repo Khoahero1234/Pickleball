@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../db.js';
-import { Prisma } from '../generated/prisma/client.js';
+import { Prisma, type JoinRequest } from '../generated/prisma/client.js';
+import { joinRequestInput } from '../schemas/joinRequest.js';
 import { playSessionId, playSessionInput } from '../schemas/playSession.js';
 
 export const playSessions = Router();
@@ -37,6 +38,33 @@ playSessions.post('/', async (request, response) => {
   }
   const session = await db.playSession.create({ data: input.data });
   response.status(201).json(session);
+});
+
+playSessions.post('/:id/join-requests', async (request, response) => {
+  const input = joinRequestInput.safeParse(request.body);
+  if (!input.success) {
+    response.status(400).json({ error: input.error.issues[0].message });
+    return;
+  }
+
+  const sessionId: number = response.locals.sessionId;
+  const result = await db.$transaction(async (tx) => {
+    // Check availability in the same statement that inserts the request.
+    const [created] = await tx.$queryRaw<JoinRequest[]>`
+      INSERT INTO "JoinRequest" ("playSessionId", "playerName")
+      SELECT "id", ${input.data.playerName}
+      FROM "PlaySession"
+      WHERE "id" = ${sessionId} AND "openSpots" > 0
+      RETURNING "id", "playSessionId", "playerName"
+    `;
+    if (created) return { status: 201, body: created };
+
+    const session = await tx.playSession.findUnique({ where: { id: sessionId }, select: { id: true } });
+    return session
+      ? { status: 409, body: { error: 'This session is full.' } }
+      : { status: 404, body: missingSession };
+  });
+  response.status(result.status).json(result.body);
 });
 
 playSessions.put('/:id', async (request, response) => {

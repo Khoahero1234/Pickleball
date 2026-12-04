@@ -3,6 +3,7 @@ import {
   deletePlaySession,
   getPlaySession,
   listPlaySessions,
+  requestToJoin,
   savePlaySession,
   type PlaySession,
   type PlaySessionInput,
@@ -81,6 +82,50 @@ function SessionForm({ session, busy, onSave, onCancel }: SessionFormProps) {
         <div className="actions">
           <button type="submit">{busy ? 'Saving…' : 'Save session'}</button>
           <button type="button" className="secondary" onClick={onCancel}>Cancel</button>
+        </div>
+      </fieldset>
+    </form>
+  );
+}
+
+function JoinRequestForm({ sessionId, disabled }: { sessionId: number; disabled: boolean }) {
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const playerName = String(fields.get('playerName') ?? '').trim();
+    if (!playerName) {
+      setError('Enter a player name.');
+      return;
+    }
+
+    setSubmitting(true);
+    setError('');
+    try {
+      await requestToJoin(sessionId, playerName);
+      setSubmitted(true);
+    } catch (error) {
+      setError(errorMessage(error));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  if (submitted) return <p role="status">Join request submitted.</p>;
+
+  return (
+    <form onSubmit={submit} noValidate>
+      <fieldset disabled={disabled || submitting}>
+        <label>
+          Player name
+          <input name="playerName" autoComplete="name" required />
+        </label>
+        {error && <p role="alert" className="error">{error}</p>}
+        <div className="actions">
+          <button type="submit">{submitting ? 'Submitting…' : 'Request to join'}</button>
         </div>
       </fieldset>
     </form>
@@ -240,6 +285,7 @@ export function PlaySessionsPage() {
                     <dt>Time</dt><dd>{session.time}</dd>
                     <dt>Open spots</dt><dd>{session.openSpots}</dd>
                   </dl>
+                  {session.openSpots === 0 && <p>Full</p>}
                   {deleteError && <p role="alert" className="error">{deleteError}</p>}
                   <div className="actions">
                     <button type="button" disabled={busy} onClick={() => setMode('edit')}>Edit session</button>
@@ -247,6 +293,9 @@ export function PlaySessionsPage() {
                       {busy ? 'Deleting…' : 'Delete session'}
                     </button>
                   </div>
+                  {session.openSpots > 0 && (
+                    <JoinRequestForm key={session.id} sessionId={session.id} disabled={busy} />
+                  )}
                 </>
               )}
             </>
