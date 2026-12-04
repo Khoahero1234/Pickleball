@@ -26,6 +26,30 @@ npm run dev -w client
 
 Open http://127.0.0.1:5173. Vite proxies `/api` to Express at `http://127.0.0.1:3000`, where the REST resource is available at `/api/play-sessions`.
 
+## Automated tests
+
+Use Node.js 24 and npm 11. From a fresh clone on Windows, run these commands at the repository root.
+
+```powershell
+npm ci
+npm test
+npx playwright install chromium
+npm run test:e2e
+```
+
+On Linux CI, run the same suites with Playwright's browser dependencies installed.
+
+```sh
+npm ci
+npm test
+npx playwright install --with-deps chromium
+npm run test:e2e
+```
+
+`npm test` runs the client unit test and the server API suite. The API and E2E launchers each create their own temporary SQLite location, set `DATABASE_URL` for their child processes, run `prisma generate` and `prisma migrate deploy` in the server workspace, and remove their database after the run. Test mode rejects a missing or mismatched test URL. These commands work from a checkout without `.env` or a local development database.
+
+`npm run test:e2e` starts Express on `127.0.0.1:3100` and Vite on `127.0.0.1:5174`. The browser smoke test creates a session through Vite’s `/api` proxy and verifies the saved session against Express and after a page reload. Playwright shuts down both servers. The two E2E ports must be available when the suite starts.
+
 ## Checks
 
 ```powershell
