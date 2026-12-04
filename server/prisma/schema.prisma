@@ -8,9 +8,19 @@ datasource db {
 }
 
 model PlaySession {
-  id          Int    @id @default(autoincrement())
-  venueOrArea String
-  date        String
-  time        String
-  openSpots   Int
+  id           Int           @id @default(autoincrement())
+  venueOrArea  String
+  date         String
+  time         String
+  openSpots    Int
+  joinRequests JoinRequest[]
+}
+
+model JoinRequest {
+  id            Int         @id @default(autoincrement())
+  playSessionId Int
+  playerName    String
+  playSession   PlaySession @relation(fields: [playSessionId], references: [id], onDelete: Cascade)
+
+  @@index([playSessionId])
 }

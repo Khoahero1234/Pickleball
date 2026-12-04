@@ -40,3 +40,11 @@ export async function savePlaySession(input: PlaySessionInput, id?: number): Pro
 export async function deletePlaySession(id: number): Promise<void> {
   await request(`/${id}`, { method: 'DELETE' });
 }
+
+export async function requestToJoin(id: number, playerName: string): Promise<void> {
+  await request(`/${id}/join-requests`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ playerName }),
+  });
+}
