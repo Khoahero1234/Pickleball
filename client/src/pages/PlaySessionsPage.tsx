@@ -90,6 +90,7 @@ function SessionForm({ session, busy, onSave, onCancel }: SessionFormProps) {
 export function PlaySessionsPage() {
   const [id, setId] = useState(selectedId);
   const [sessions, setSessions] = useState<PlaySession[] | null>(null);
+  const [dateFilter, setDateFilter] = useState('');
   const [listError, setListError] = useState('');
   const [detail, setDetail] = useState<{ id: string; session?: PlaySession; error?: string }>();
   const [mode, setMode] = useState<'detail' | 'create' | 'edit'>('detail');
@@ -98,6 +99,7 @@ export function PlaySessionsPage() {
   const [revision, setRevision] = useState(0);
   const current = detail?.id === id ? detail : undefined;
   const session = current?.session;
+  const visibleSessions = dateFilter ? sessions?.filter((item) => item.date === dateFilter) : sessions;
 
   useEffect(() => {
     function restoreSelection() {
@@ -184,12 +186,18 @@ export function PlaySessionsPage() {
       <div className="layout">
         <section className="panel" aria-labelledby="list-heading">
           <h2 id="list-heading">Saved sessions</h2>
+          <label>
+            Date
+            <input type="date" value={dateFilter} onChange={(event) => setDateFilter(event.currentTarget.value)} />
+          </label>
           {listError && <p role="alert" className="error">{listError}</p>}
           {!sessions && !listError && <p role="status">Loading sessions…</p>}
-          {sessions?.length === 0 && <p>No sessions saved yet.</p>}
-          {sessions && sessions.length > 0 && (
+          {visibleSessions?.length === 0 && (
+            <p role="status">{dateFilter ? 'No sessions match the selected date.' : 'No sessions saved yet.'}</p>
+          )}
+          {visibleSessions && visibleSessions.length > 0 && (
             <ul className="session-list">
-              {sessions.map((item) => (
+              {visibleSessions.map((item) => (
                 <li key={item.id}>
                   <a
                     href={sessionLink(item.id)}
